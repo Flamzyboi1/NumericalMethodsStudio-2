@@ -42,4 +42,38 @@ class NumericalSolverTest {
         assertEquals(2.0, (Double) ((Map<?, ?>) rows.get(2)).get("splineValue"), 1e-10);
         assertEquals(5.0, (Double) ((Map<?, ?>) rows.get(4)).get("splineValue"), 1e-10);
     }
+    @Test
+    void cubicInterpolationEvaluatesFourPointCubicPolynomial() {
+        CalculationRequest request = new CalculationRequest();
+        request.setMethod("cubic-interpolation");
+        request.setN(4);
+        request.setXValues("0, 1, 2, 3");
+        request.setYValues("1, 1, 3, 13");
+        request.setX0(1.5);
+
+        Map<String, Object> output = new NumericalSolver().solve(request);
+
+        assertEquals(1.375, (Double) output.get("result"), 1e-10);
+        assertEquals(1.5, (Double) output.get("evaluationX"), 1e-10);
+        List<?> rows = (List<?>) output.get("rows");
+        assertEquals(4, rows.size());
+        assertEquals(13.0, (Double) ((Map<?, ?>) rows.get(3)).get("y"), 1e-10);
+    }
+
+    @Test
+    void cubicInterpolationRejectsAnythingOtherThanFourPoints() {
+        CalculationRequest request = new CalculationRequest();
+        request.setMethod("cubic-interpolation");
+        request.setN(3);
+        request.setXValues("0, 1, 2");
+        request.setYValues("1, 2, 5");
+        request.setX0(1);
+
+        IllegalArgumentException error = assertThrows(
+            IllegalArgumentException.class,
+            () -> new NumericalSolver().solve(request)
+        );
+        assertTrue(error.getMessage().contains("exactly 4 data points"));
+    }
+
 }

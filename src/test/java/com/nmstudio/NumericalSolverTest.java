@@ -111,6 +111,8 @@ class NumericalSolverTest {
         assertEquals(4, request.getN());
         assertEquals(List.of(0.0,1.0,2.0,3.0), request.getXPoints());
         assertEquals(List.of(1.0,1.0,3.0,13.0), request.getYPoints());
+        assertEquals("0, 1, 2, 3", request.getXValues());
+        assertEquals("1, 1, 3, 13", request.getYValues());
         Map<String,Object> output = new NumericalSolver().solve(request);
         assertEquals(1.375, (Double) output.get("result"), 1e-10);
     }

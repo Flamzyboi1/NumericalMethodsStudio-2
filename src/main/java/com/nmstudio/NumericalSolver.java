@@ -65,16 +65,22 @@ public class NumericalSolver {
   if(Math.abs((a+(count-1)*h)-b)>1e-9){Map<String,Object> row=new LinkedHashMap<>();row.put("x",b);row.put("splineValue",splineValue(xs,ys,coeff,b));rows.add(row);}
  }
  private double[] readPoints(List<Double> points,String text,String label,int n){
-  if(points==null) return parseList(text,label,n);
-  if(points.size()!=n) throw new IllegalArgumentException("The number of "+label+" must equal n ("+n+").");
-  double[] values=new double[n];
-  for(int i=0;i<n;i++){
-   Double value=points.get(i);
-   if(value==null) throw new IllegalArgumentException("Enter a numeric value for each of the "+label+".");
-   values[i]=value;
-   finite(values[i],label);
+  if(points!=null&&points.size()==n){
+   double[] values=new double[n];
+   for(int i=0;i<n;i++){
+    Double value=points.get(i);
+    if(value==null) throw new IllegalArgumentException("Enter a numeric value for each of the "+label+".");
+    values[i]=value;
+    finite(values[i],label);
+   }
+   return values;
   }
-  return values;
+  try{
+   return parseList(text,label,n);
+  }catch(IllegalArgumentException ex){
+   int arrayCount=points==null?0:points.size();
+   throw new IllegalArgumentException("Expected exactly "+n+" "+label+". Numeric array contained "+arrayCount+" values; text field was also invalid. "+ex.getMessage());
+  }
  }
  private double[] parseList(String text,String label,int n){
   if(text==null) throw new IllegalArgumentException("Enter "+label+".");

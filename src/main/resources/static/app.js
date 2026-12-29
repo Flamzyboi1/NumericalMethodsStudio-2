@@ -21,8 +21,8 @@ function renderDataPoints(){
   const number=document.createElement('span');number.className='data-point-index';number.textContent=String(index+1);
   const x=document.createElement('input');x.type='number';x.step='any';x.value=point.x;x.placeholder='x';x.setAttribute('aria-label','x value for point '+(index+1));
   const y=document.createElement('input');y.type='number';y.step='any';y.value=point.y;y.placeholder='y';y.setAttribute('aria-label','y value for point '+(index+1));
-  x.addEventListener('input',()=>{point.x=x.value;syncDataPoints();});
-  y.addEventListener('input',()=>{point.y=y.value;syncDataPoints();});
+  x.addEventListener('input',()=>{point.x=x.value;syncDataPoints();configure();});
+  y.addEventListener('input',()=>{point.y=y.value;syncDataPoints();configure();});
   const remove=document.createElement('button');remove.type='button';remove.className='remove-data-point';remove.textContent='×';remove.title='Remove point '+(index+1);remove.disabled=dataPoints.length<=3;
   remove.addEventListener('click',()=>{if(dataPoints.length>3){dataPoints.splice(index,1);renderDataPoints();}});
   row.append(number,x,y,remove);wrap.appendChild(row);
@@ -44,7 +44,8 @@ function configure(){
  const required=(method==='quadratic-interpolation'||method==='cubic-interpolation')?c.n:null;
  if(required){
   const diff=dataPoints.length-required;
-  $('dataPointsHint').textContent=diff===0?'This method is ready for '+required+' data points.':diff<0?'Add '+(-diff)+' more data point'+(diff===-1?'':'s')+'; this method requires exactly '+required+'.':'Remove '+diff+' data point'+(diff===1?'':'s')+'; this method requires exactly '+required+'.';
+  const incomplete=dataPoints.some(p=>String(p.x).trim()===''||String(p.y).trim()==='');
+  $('dataPointsHint').textContent=diff===0&&incomplete?'Complete both x and y values for all '+required+' data points.':diff===0?'This method is ready for '+required+' data points.':diff<0?'Add '+(-diff)+' more data point'+(diff===-1?'':'s')+'; this method requires exactly '+required+'.':'Remove '+diff+' data point'+(diff===1?'':'s')+'; this method requires exactly '+required+'.';
  }else if(['quadratic-spline','cubic-spline'].includes(method)){
   $('dataPointsHint').textContent='Enter at least 3 points. Add as many x/y pairs as needed; x values must be strictly increasing.';
  }else{

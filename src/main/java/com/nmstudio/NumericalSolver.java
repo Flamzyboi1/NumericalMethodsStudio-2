@@ -40,7 +40,7 @@ public class NumericalSolver {
  private void interpolate(CalculationRequest r,String method,List<Map<String,Object>> rows,Map<String,Object> out) {
   int n=r.getN();
   if(n<3||n>100) throw new IllegalArgumentException("Enter a number of data points n between 3 and 100.");
-  double[] xs=parseList(r.getXValues(),"x values",n), ys=parseList(r.getYValues(),"y values",n);
+  double[] xs=readPoints(r.getXPoints(),r.getXValues(),"x values",n), ys=readPoints(r.getYPoints(),r.getYValues(),"y values",n);
   for(int i=1;i<n;i++) if(xs[i]<=xs[i-1]) throw new IllegalArgumentException("Enter x values in strictly increasing order with no duplicates.");
   double x=r.getX0();
   if(method.equals("quadratic-interpolation")||method.equals("cubic-interpolation")){
@@ -63,6 +63,18 @@ public class NumericalSolver {
   if(count>10000) throw new IllegalArgumentException("The selected bounds and step produce more than 10,000 output rows.");
   for(int i=0;i<count;i++){double xx=a+i*h;Map<String,Object> row=new LinkedHashMap<>();row.put("x",xx);row.put("splineValue",splineValue(xs,ys,coeff,xx));rows.add(row);}
   if(Math.abs((a+(count-1)*h)-b)>1e-9){Map<String,Object> row=new LinkedHashMap<>();row.put("x",b);row.put("splineValue",splineValue(xs,ys,coeff,b));rows.add(row);}
+ }
+ private double[] readPoints(List<Double> points,String text,String label,int n){
+  if(points==null) return parseList(text,label,n);
+  if(points.size()!=n) throw new IllegalArgumentException("The number of "+label+" must equal n ("+n+").");
+  double[] values=new double[n];
+  for(int i=0;i<n;i++){
+   Double value=points.get(i);
+   if(value==null) throw new IllegalArgumentException("Enter a numeric value for each of the "+label+".");
+   values[i]=value;
+   finite(values[i],label);
+  }
+  return values;
  }
  private double[] parseList(String text,String label,int n){
   if(text==null) throw new IllegalArgumentException("Enter "+label+".");

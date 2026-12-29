@@ -76,4 +76,20 @@ class NumericalSolverTest {
         assertTrue(error.getMessage().contains("exactly 4 data points"));
     }
 
+    @Test
+    void cubicInterpolationAcceptsNumericPointArrays() {
+        CalculationRequest request = new CalculationRequest();
+        request.setMethod("cubic-interpolation");
+        request.setN(4);
+        request.setXPoints(List.of(0.0, 1.0, 2.0, 3.0));
+        request.setYPoints(List.of(1.0, 1.0, 3.0, 13.0));
+        request.setX0(1.5);
+
+        Map<String, Object> output = new NumericalSolver().solve(request);
+
+        assertEquals(1.375, (Double) output.get("result"), 1e-10);
+        assertEquals("Cubic interpolated value", output.get("label"));
+        assertEquals(4, ((List<?>) output.get("rows")).size());
+    }
+
 }

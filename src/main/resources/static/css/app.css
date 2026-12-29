@@ -41,3 +41,7 @@
 .table-wrap.spline-table th:last-child,.table-wrap.spline-table td:last-child{width:70%}
 .table-wrap.spline-table th,.table-wrap.spline-table td{white-space:normal;overflow-wrap:anywhere;padding:10px 8px}
 .table-wrap.spline-table th:last-child,.table-wrap.spline-table td:last-child{text-align:right}
+
+
+/* Paired, expandable data-point inputs for interpolation and splines. */
+.data-point-head,.data-point-row{display:grid;grid-template-columns:38px minmax(0,1fr) minmax(0,1fr) 34px;gap:7px;align-items:center}.data-point-head{font-size:10px;font-weight:750;color:#718078;margin:10px 0 7px;padding:0 2px}.data-point-row{margin-bottom:7px}.data-point-index{font-size:11px;color:#85938b;text-align:center}.data-point-row input{min-width:0;padding:9px 8px;font-size:12px;font-variant-numeric:tabular-nums}.remove-data-point{height:34px;border:1px solid #e6eae7;border-radius:7px;background:#fff;color:#a24a3e;font-size:18px;line-height:1;cursor:pointer}.remove-data-point:disabled{opacity:.3;cursor:not-allowed}.add-data-point{width:100%;margin-top:5px;border:1px dashed #9bcbb1;border-radius:8px;background:#f4faf6;color:#087b54;padding:10px;font-size:12px;font-weight:750;cursor:pointer}.add-data-point:hover{background:#e8f5ed}.add-data-point:disabled{opacity:.5;cursor:not-allowed}

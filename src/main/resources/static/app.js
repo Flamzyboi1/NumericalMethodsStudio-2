@@ -40,10 +40,21 @@ function renderDataPoints(){
  syncDataPoints();
 }
 function configure(){
- syncDataPoints();
  const method=$('method').value,c=configs[method];
  const exactCount=method==='cubic-interpolation'?4:method==='quadratic-interpolation'?3:null;
- if(exactCount){dataPoints=dataPoints.slice(0,exactCount);while(dataPoints.length<exactCount)dataPoints.push({x:'',y:''});}
+ if(exactCount){
+  const visibleRows=[...$('dataPointRows').querySelectorAll('.data-point-row')];
+  if(visibleRows.length){
+   dataPoints=visibleRows.map(row=>{
+    const fields=row.querySelectorAll('input');
+    return {x:fields[0]?.value??'',y:fields[1]?.value??''};
+   });
+  }
+  dataPoints=dataPoints.slice(0,exactCount);
+  while(dataPoints.length<exactCount)dataPoints.push({x:'',y:''});
+ }else{
+  syncDataPoints();
+ }
  document.querySelectorAll('[data-for]').forEach(el=>el.hidden=!c.show.includes(el.dataset.for));
  $('expression').closest('.field').hidden=!c.expr;
  $('secondField').hidden=!c.second;
